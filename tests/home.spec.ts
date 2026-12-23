@@ -282,7 +282,8 @@ test.describe('what can I bake with my flour', () => {
   }) => {
     const errors = await openSection(page);
     await expect(page.locator(`${SECTION} h2`)).toHaveText('Was kannst du heute backen?');
-    await expect(page.locator(`${SECTION} .flour-chapter__sub .draft-tag`)).toHaveText('entwurf');
+    // Valentin, 2026-12-23: the marks on the texts of his document are gone.
+    await expect(page.locator(`${SECTION} .flour-chapter__sub .draft-tag`)).toHaveCount(0);
     // The flour bars of FlourPantry are gone.
     await expect(page.locator('[data-flour-pantry], [data-pantry-row]')).toHaveCount(0);
 

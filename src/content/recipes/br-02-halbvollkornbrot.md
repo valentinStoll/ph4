@@ -39,7 +39,7 @@ variants:
       - { amount: 11, unit: g, name: Salz }
   - id: herzhaft-weizen
     label: Dunkel mit Weizen
-    # TODO(valentin): draft, "weizig" out (answer 7 of the text pass, 2026-12-22).
+    # "weizig" out (answer 7 of the text pass, 2026-12-22); Valentin confirmed this wording 2026-12-23.
     taste: "Dunkle Krume und ein kräftiger, voller Geschmack."
     flours: "1050 + Weizenvollkorn"
     axes: { basis: herzhaft, vollkorn: weizen }
@@ -80,8 +80,9 @@ variants:
 # Round 6, block 33: Valentin recommends this plan (it is also the default).
 recommendedPlan: nacht
 # 2026-12-20 (order point 3): the fold sentence is a margin note now (Valentin's words).
-# TODO(valentin): draft, the Vernähen sentence ("Dann den Teig im Wechsel von links und von rechts
-# über die Naht ziehen.", Valentin 2026-12-20, also at the round basket) and its pdf word in the shaping step.
+# The Vernähen sentence ("Dann den Teig im Wechsel von links und von rechts über die Naht
+# ziehen.", Valentin 2026-12-20, also at the round basket) and its pdf word in the shaping step: in his
+# text pass (part 4), no draft any more (Valentin, 2026-12-23).
 # Valentin's text pass (2026-12-22, incoming/ph4-texte-gesamtstand.md part 4): steps, times,
 # hand notes and schedules. Work plan and schedule show the same times; step texts only part-times.
 plans:

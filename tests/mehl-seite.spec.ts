@@ -29,7 +29,8 @@ test.describe('flour page', () => {
       await expect(section).toHaveAttribute('id', chapter.id);
       await expect(section.locator('[data-chapter-number]')).toHaveText(chapter.number);
       await expect(section.locator('h2')).toHaveText(chapter.title);
-      await expect(section.locator('.flour-chapter__sub .draft-tag')).toHaveText('entwurf');
+      // Valentin, 2026-12-23: "Die Entwurfsmarken bei allen Texten aus meinem Dokument können weg."
+      await expect(section.locator('.flour-chapter__sub .draft-tag')).toHaveCount(0);
       await expect(page.locator(`[data-chapter-link="${chapter.id}"]`)).toHaveAttribute(
         'href',
         `#${chapter.id}`,
@@ -53,7 +54,8 @@ test.describe('flour page', () => {
     const firstFamily = hand.split(',')[0].replace(/["']/g, '').trim();
     for (let index = 0; index < 3; index += 1) {
       const transition = transitions.nth(index);
-      await expect(transition.locator('.draft-tag')).toHaveText('entwurf');
+      // Valentin, 2026-12-23: "Die Entwurfsmarken bei allen Texten aus meinem Dokument können weg."
+      await expect(transition.locator('.draft-tag')).toHaveCount(0);
       const family = await transition
         .locator('.margin-note__text')
         .evaluate((element) => getComputedStyle(element).fontFamily);
@@ -66,25 +68,6 @@ test.describe('flour page', () => {
         );
       });
       expect(inHead).toBe(index);
-      // Round 2: the mark stands right behind the last word, on its line.
-      const gap = await transition.evaluate((element) => {
-        const text = element.querySelector('.margin-note__text')!;
-        const tag = element.querySelector('.draft-tag')!;
-        const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
-        let last: Text | null = null;
-        while (walker.nextNode()) {
-          const node = walker.currentNode as Text;
-          if (node.data.trim() && !tag.contains(node)) last = node;
-        }
-        const range = document.createRange();
-        range.selectNodeContents(last!);
-        const word = [...range.getClientRects()].at(-1)!;
-        const mark = tag.getBoundingClientRect();
-        return { dx: mark.left - word.right, dy: Math.abs(mark.top - word.top) };
-      });
-      expect(gap.dx).toBeGreaterThanOrEqual(0);
-      expect(gap.dx).toBeLessThanOrEqual(14);
-      expect(gap.dy).toBeLessThanOrEqual(12);
     }
   });
 
@@ -153,7 +136,8 @@ test.describe('flour page', () => {
     await expect(page.locator('h2, h3', { hasText: /^Meine Mehle$/ })).toHaveCount(0);
     const intro = page.locator('.flour-page__intro');
     await expect(intro).toContainText('Eiweißgehalt');
-    await expect(intro.locator('.draft-tag')).toHaveCount(1);
+    // Valentin, 2026-12-23: "Die Entwurfsmarken bei allen Texten aus meinem Dokument können weg."
+    await expect(intro.locator('.draft-tag')).toHaveCount(0);
     // Valentin, 2026-12-21: "Die Verlinkung zu Rezepte und Starter unten kommt
     // doch raus." The page ends with the finder's sheet.
     await expect(page.locator('[data-flour-end]')).toHaveCount(0);
@@ -586,7 +570,8 @@ test.describe('home and menu lead to the flour page', () => {
     expect(order.indexOf('recipes')).toBe(order.indexOf('flour') + 1);
     const block = page.locator('[data-home-section="flour"]');
     await expect(block.locator('h2')).toHaveText('Dann das Mehl');
-    await expect(block.locator('.draft-tag')).toHaveCount(1);
+    // Valentin, 2026-12-23: "Die Entwurfsmarken bei allen Texten aus meinem Dokument können weg."
+    await expect(block.locator('.draft-tag')).toHaveCount(0);
     await expect(block.locator('[data-flour-page-link]')).toHaveAttribute('href', `${HOME}mehl/`);
     const bags = block.locator('[data-bag-link]');
     await expect(bags).toHaveCount(5);

@@ -12,12 +12,12 @@
  * FlourFinder.astro). The phone: text first, then the bags in rows of three
  * and two, as in the finder. No client JS.
  *
- * TODO(valentin): heading and sentence are drafts (FLOUR_PAGE.homeBlock), and
- * so is the list name for screen readers, "Mehle im Mehl-Finder".
+ * Heading and sentence are Valentin's (text pass 2026-12-22; marks off
+ * 2026-12-23). TODO(valentin): draft is the list name for screen readers,
+ * "Mehle im Mehl-Finder".
  */
 import Reveal from './Reveal.astro';
 import Button from './Button.astro';
-import DraftTag from './DraftTag.astro';
 import HomeSheet from './HomeSheet.astro';
 import FlourBag from './flour-finder/FlourBag.astro';
 import { PANTRY_FLOURS } from '../lib/flourMixes';
@@ -34,10 +34,7 @@ const { heading, sentence, link } = FLOUR_PAGE.homeBlock;
       <Reveal as="h2" id="mehl" class="home-flour-block__heading">
         {heading}
       </Reveal>
-      <p class="home-flour-block__sentence">
-        {sentence}
-        <DraftTag class="home-flour-block__draft" />
-      </p>
+      <p class="home-flour-block__sentence">{sentence}</p>
       <Button href={pageHref} class="home-flour-block__button" data-flour-page-link>
         {link}
       </Button>
@@ -77,10 +74,6 @@ const { heading, sentence, link } = FLOUR_PAGE.homeBlock;
   .home-flour-block__sentence {
     max-width: 36ch;
     margin: 14px 0 28px;
-  }
-
-  .home-flour-block :global(.home-flour-block__draft) {
-    vertical-align: 0.15em;
   }
 
   /* The shelf of the finder (FlourFinder.astro): five places, one ink line. */

@@ -17,16 +17,15 @@
  *
  * Under the drawing a short caption says what it shows (Valentin,
  * 2026-12-22: "Mikroskop-Bild: vielleicht noch eine Bildunterschrift mit
- * kurzer Erklärung, als Entwurf."), in the small mono of the photo caption
- * above it; the mark "entwurf" ends it. The caption is as wide as the
- * drawing and never widens the figure.
+ * kurzer Erklärung, als Entwurf."; 2026-12-23: "kürzen zu 'der starter unter
+ * dem mikroskop'", his words, no mark), in the small mono of the photo
+ * caption above it. The caption is as wide as the drawing and never widens
+ * the figure.
  *
- * TODO(valentin): drafts are the two words with their lines ("hefe / lässt
- * das brot aufgehen", "milchsäurebakterien / machen es sauer", after the
- * subtitle of the page), the caption and the text for screen readers.
+ * The words in the drawing are in Valentin's text pass (2026-12-22, part 5),
+ * no drafts any more. TODO(valentin): draft is the text for screen readers.
  */
 import '../../styles/drawing.css';
-import DraftTag from '../DraftTag.astro';
 import {
   cultureField,
   PX_PER_MICROMETRE,
@@ -40,14 +39,13 @@ interface Props {
 
 const { class: extraClass } = Astro.props;
 
-// TODO(valentin): drafts, the words in the drawing.
-const DRAFT_LABELS = {
+// The words in the drawing (Valentin's text pass, 2026-12-22).
+const LABELS = {
   yeast: ['hefe', 'lässt das brot aufgehen'],
   bacteria: ['milchsäurebakterien', 'machen es sauer'],
 } as const;
-// TODO(valentin): draft, the caption under the drawing.
-const DRAFT_CAPTION =
-  'Weizensauerteig unter dem Mikroskop, als Schema: Hefezellen und Milchsäurebakterien, ungefähr im echten Größenverhältnis.';
+// Valentin, 2026-12-23, word for word (shown in lower case, as he wrote it).
+const CAPTION = 'Der Starter unter dem Mikroskop';
 // TODO(valentin): draft, read by screen readers only.
 const DRAFT_DESCRIPTION =
   'Der Starter unter dem Mikroskop, als Schema: wenige große, ovale Hefezellen zwischen vielen kleinen Stäbchen, den Milchsäurebakterien. ' +
@@ -128,7 +126,7 @@ const rodPath = culture.rods.map((rod) => `M${rod.x1} ${rod.y1}L${rod.x2} ${rod.
     ></circle>
 
     {(['bacteria', 'yeast'] as const).map((kind) =>
-      DRAFT_LABELS[kind].map((line, index) => (
+      LABELS[kind].map((line, index) => (
         <text
           class="drawing__label"
           x={culture.labels[kind].at[0]}
@@ -146,8 +144,7 @@ const rodPath = culture.rods.map((rod) => `M${rod.x1} ${rod.y1}L${rod.x2} ${rod.
     </text>
   </svg>
   <figcaption class="culture-field__caption" data-culture-caption>
-    {DRAFT_CAPTION}
-    <DraftTag class="culture-field__draft" />
+    {CAPTION}
   </figcaption>
 </figure>
 
@@ -180,11 +177,5 @@ const rodPath = culture.rods.map((rod) => `M${rod.x1} ${rod.y1}L${rod.x2} ${rod.
     font-size: 10px;
     line-height: 1.6;
     text-transform: lowercase;
-  }
-
-  /* The mark on its own line under the caption, flush with it. */
-  .culture-field__caption :global(.culture-field__draft) {
-    display: table;
-    margin: 6px 0 0;
   }
 </style>

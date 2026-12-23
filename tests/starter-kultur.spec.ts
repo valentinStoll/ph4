@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
   await page.evaluate(() => document.fonts.ready);
 });
 
-test('culture field: present under the photo, named for screen readers, marked as a draft', async ({
+test('culture field: present under the photo, named for screen readers, with his caption', async ({
   page,
 }) => {
   const figure = page.locator(FIELD);
@@ -30,7 +30,9 @@ test('culture field: present under the photo, named for screen readers, marked a
   // It does not explain the name of the site.
   expect(await picture.getAttribute('aria-label')).not.toMatch(/ph\s?4|ph-wert/i);
   const caption = figure.locator('figcaption[data-culture-caption]');
-  await expect(caption).toContainText(/Mikroskop.*Hefezellen.*Milchsäurebakterien/);
+  // Valentin, 2026-12-23: "kürzen zu 'der starter unter dem mikroskop'".
+  await expect(caption).toHaveText('Der Starter unter dem Mikroskop');
+  expect(await caption.innerText()).toBe('der starter unter dem mikroskop');
   expect(await caption.innerText()).not.toMatch(/ph\s?4|ph-wert/i);
   await expect(figure.locator('[data-culture-label="yeast"]')).toHaveText([
     'hefe',
@@ -40,8 +42,8 @@ test('culture field: present under the photo, named for screen readers, marked a
     'milchsäurebakterien',
     'machen es sauer',
   ]);
-  // The caption is a draft: the mark ends it.
-  await expect(caption.locator('.draft-tag')).toHaveText('entwurf');
+  // His words: no draft mark (Valentin, 2026-12-23).
+  await expect(caption.locator('.draft-tag')).toHaveCount(0);
   const photo = (await page.locator('.starter-aside__photo').boundingBox())!;
   const box = (await figure.boundingBox())!;
   expect(box.y).toBeGreaterThanOrEqual(photo.y + photo.height + 16);

@@ -8,7 +8,7 @@ loaf: { lengthCm: 25, widthCm: 20, heightCm: 10, sizeApprox: true, basket: "gär
 variants:
   - id: standard
     label: Standard
-    ingredients:  # Entwurf aus incoming/rezepte-sauerteig.md (normale Größe), TODO(valentin): prüfen
+    ingredients:  # from incoming/rezepte-sauerteig.md (normale Größe); amounts as in Valentin's text pass (part 4)
       # Einbau 09 (Valentin 2026-12-19): the light flours are one entry, as in BR-03; water unchanged
       - { amount: 475, unit: g, name: "Weizenmehl T65/T55/550 S-Fit" }
       - { amount: 100, unit: g, name: Weizenvollkornmehl }
@@ -23,8 +23,9 @@ variants:
 recommendedPlan: nacht
 # 2026-12-20 (order point 3): the fold sentence is a margin note now (Valentin's words);
 # the shaping step uses the sentences of BR-01 to BR-03.
-# TODO(valentin): draft, the Vernähen sentence ("Dann den Teig im Wechsel von links und von rechts
-# über die Naht ziehen.", Valentin 2026-12-20, also at the round basket) and its pdf word at the basket step.
+# The Vernähen sentence ("Dann den Teig im Wechsel von links und von rechts über die Naht
+# ziehen.", Valentin 2026-12-20, also at the round basket) and its pdf word at the basket step: in his
+# text pass (part 4), no draft any more (Valentin, 2026-12-23).
 # Valentin's text pass (2026-12-22, incoming/ph4-texte-gesamtstand.md part 4): steps, times,
 # hand notes and schedules. Work plan and schedule show the same times; step texts only part-times.
 plans:

@@ -26,8 +26,8 @@
  * gesiebt" and "ungesiebt" (point 6: "Die neuen Wörter passen."), and the
  * parts of the kernel (Valentin, 2026-12-22: "Sieb-Grafik: Die Wörter hatte
  * ich freigegeben, die "entwurf"-Marke kann weg."), so it carries no mark.
- * TODO(valentin): draft is the text for screen readers. The drawing is a
- * schema, not a measure.
+ * The text for screen readers is in Valentin's text pass (2026-12-22, part 5),
+ * no draft any more (2026-12-23). The drawing is a schema, not a measure.
  */
 import '../../styles/drawing.css';
 import SmallFlourBag from './SmallFlourBag.astro';
@@ -42,8 +42,8 @@ const { class: extraClass } = Astro.props;
 
 /** The words for the parts of the kernel (approved, Valentin 2026-12-22). */
 const PART_LABELS = { endosperm: 'mehlkörper', bran: 'schale', germ: 'keimling' } as const;
-// TODO(valentin): draft, read by screen readers only.
-const DRAFT_DESCRIPTION =
+// Read by screen readers only (Valentin's text pass, 2026-12-22).
+const DESCRIPTION =
   'Vom Korn in die Tüte: Das Weizenkorn hat drei Teile, Mehlkörper, Schale und Keimling. ' +
   'Es wird gemahlen und dann gesiebt. Fein gesiebt bleiben Schale und Keimling im Sieb, ' +
   'fast nur der Mehlkörper fällt durch: das helle Mehl, T55, T65 und 550 S-Fit. ' +
@@ -68,7 +68,7 @@ const diagrams = LAYOUTS.map(sieveDiagram);
 <figure
   class:list={['sieve-diagram', extraClass]}
   role="img"
-  aria-label={DRAFT_DESCRIPTION}
+  aria-label={DESCRIPTION}
   data-sieve-diagram
 >
   {diagrams.map((diagram) => (

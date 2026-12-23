@@ -26,12 +26,12 @@
  * #speisekarte, #finder). Client JS: only the finder and the touch photo
  * overlays of chapters 02 and 03, as before on the home page.
  *
- * TODO(valentin): intro, protein sentence, chapter headings, half sentences
- * and transitions are drafts (src/content/site.ts, FLOUR_PAGE).
+ * Intro, protein sentence, chapter headings, half sentences and transitions
+ * are Valentin's text pass (src/content/site.ts, FLOUR_PAGE); no "entwurf"
+ * marks (Valentin, 2026-12-23).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import DraftTag from '../components/DraftTag.astro';
 import FlourChapter from '../components/flour-page/FlourChapter.astro';
 import SieveDiagram from '../components/flour-page/SieveDiagram.astro';
 import SieveFilm from '../components/flour-page/SieveFilm.astro';
@@ -52,7 +52,6 @@ const chapters = [origin, menu, finder];
     <PageHero code={FLOUR_PAGE.code} title={FLOUR_PAGE.title} titleId="mehl-titel">
       <p class="flour-page__intro">
         {FLOUR_PAGE.intro} {FLOUR_PAGE.protein}
-        <DraftTag class="flour-page__draft" />
       </p>
       <!-- The chapters as three ink fields (variant 3 "Sieb"). -->
       <nav class="flour-page__index" aria-label="Kapitel">
@@ -76,15 +75,15 @@ const chapters = [origin, menu, finder];
       </div>
     </PageHero>
 
-    <FlourChapter {...origin} draft note={FLOUR_PAGE.transitions.introToOrigin} noteDraft first>
+    <FlourChapter {...origin} note={FLOUR_PAGE.transitions.introToOrigin} first>
       <FlourTable flours={flours} />
     </FlourChapter>
 
-    <FlourChapter {...menu} draft note={FLOUR_PAGE.transitions.originToMenu} noteDraft>
+    <FlourChapter {...menu} note={FLOUR_PAGE.transitions.originToMenu}>
       <FlourOverview recipes={recipes} />
     </FlourChapter>
 
-    <FlourChapter {...finder} draft note={FLOUR_PAGE.transitions.menuToFinder} noteDraft>
+    <FlourChapter {...finder} note={FLOUR_PAGE.transitions.menuToFinder}>
       <FlourFinder recipes={recipes} />
     </FlourChapter>
   </div>
@@ -97,10 +96,6 @@ const chapters = [origin, menu, finder];
     margin-top: var(--hero-subtitle-gap);
     font-size: var(--fs-lead);
     line-height: 1.45;
-  }
-
-  .flour-page :global(.flour-page__draft) {
-    vertical-align: 0.15em;
   }
 
   /* The index (variant 3 "Sieb", Valentin 2026-12-21): three ink fields,

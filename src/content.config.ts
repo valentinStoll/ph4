@@ -127,7 +127,8 @@ const stepSchema = z.object({
   pdf: z.string().min(1).optional(),
   // Valentin's text pass (2026-12-22, answer 3): a short handwritten note under
   // the duration, the room temperature the time holds at ("bei etwa 22 °C"),
-  // once per plan at its Stockgare. TODO(valentin): the wording is a draft.
+  // once per plan at its Stockgare. The wording is the one of his text pass
+  // (part 1, question 3), so no draft.
   durationNote: z.string().min(1).optional(),
   // Bake step: the hint for other amounts ("andere menge") sits next to its time.
   bake: z.boolean().optional(),

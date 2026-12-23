@@ -699,7 +699,7 @@ test.describe('equipment drawings', () => {
   // (tests/tool-wall.spec.ts); both equipment answers end with a link to it.
   test('the equipment answers link to the tool wall', async ({ page }) => {
     const item = await openAnswer(page, 'Welches Equipment benutze ich?');
-    // The question follows "Was brauche ich am Anfang?" and is marked as a draft.
+    // The question follows "Was brauche ich am Anfang?".
     // FQ1: both close "Erste Schritte".
     const questions = await page
       .locator('.home-lessons__topic', { has: page.locator('h3:text-is("Erste Schritte")') })
@@ -709,7 +709,8 @@ test.describe('equipment drawings', () => {
       'Was brauche ich am Anfang?',
       'Welches Equipment benutze ich?',
     ]);
-    await expect(item.locator('.faq-item__question .draft-tag')).toHaveText('entwurf');
+    // The question is in Valentin's text pass: no mark (Valentin, 2026-12-23).
+    await expect(item.locator('.faq-item__question .draft-tag')).toHaveCount(0);
     await expect(item.locator('[data-equipment-sheet]')).toHaveCount(0);
 
     for (const question of ['Welches Equipment benutze ich?', 'Was brauche ich am Anfang?']) {

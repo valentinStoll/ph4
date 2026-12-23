@@ -66,13 +66,11 @@ entries:
       Topf: [pot]
       Rühren und Kneten: [spoon, dough-whisk]
       Gärkorb: [basket-round]
-  # TODO(valentin): question and labels are a draft (Arbeitstitel), the
-  # measures are yours. Remove `draft: true` once you have approved the texts.
   # Valentin's text pass (2026-12-22): the answer has no text, under the
   # question stands only the drawing. The drawing is the tool wall on the home
-  # page (N8-01b), so the open answer is only its link (FaqItem.astro).
+  # page (N8-01b), so the open answer is only its link (FaqItem.astro). The
+  # question is in his document, so no draft mark (Valentin, 2026-12-23).
   - topic: Erste Schritte
-    draft: true
     question: "Welches Equipment benutze ich?"
     answer: ""
     equipment:
@@ -121,7 +119,7 @@ entries:
     question: "Welcher Teil des Starters kommt zurück in den Kühlschrank?"
     answer: "Ich möchte immer einen möglichst aktiven und gesunden Starter behalten. Deshalb nehme ich direkt beim Teigmischen eine kleine Menge vom aktiven Starter und füttere sie nochmal im Verhältnis 1:1:1. Dann lasse ich sie noch 1 h bei Raumtemperatur stehen, bevor sie in den Kühlschrank kommt. Dort lasse ich den Starter bis zu einer Woche, aber meistens brauche ich ihn eh schon vorher wieder."
   # Teig & Gare: mixing, bulk, basket; then what changes the bread.
-  # From BR-05 (draft question; the answer is Valentin's text).
+  # From BR-05; question and answer in Valentin's text pass (2026-12-22).
   - topic: Teig & Gare
     tag: abkürzung
     refs: [BR-05]
@@ -161,7 +159,7 @@ entries:
     question: "Wie wird das Brot fluffiger?"
     answer: "Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres Mehl gebracht. Welche Mehle ich benutze, steht auf der [Mehl-Seite](/mehl/)."
   # Backen & Aufbewahren: last proof in the tin, scoring, oven, cooling, keeping.
-  # From BR-05 (draft question; the answer is Valentin's text).
+  # From BR-05; question and answer in Valentin's text pass (2026-12-22).
   - topic: Backen & Aufbewahren
     tag: ging schief
     refs: [BR-05]
@@ -178,9 +176,9 @@ entries:
     tag: faustregel
     question: "Wie viel soll das Brot im Ofen noch aufgehen?"
     answer: "Je nach Brotsorte etwa 20 bis 50 %. Ein helles Weizenbrot geht eher mehr auf, Brote mit Vollkorn oder Saaten eher weniger. Das meiste passiert direkt in den ersten 15 bis 20 Minuten. Sobald du den Deckel abnimmst, siehst du also direkt, ob es geklappt hat."
-  # TODO(valentin): FQ1 merged "Welcher Fehler ist mir am häufigsten passiert?" in here:
-  # its last sentence ("Deshalb forme ich ihn erst vor …") closes the second paragraph,
-  # its first two sentences said the same as that paragraph. Words unchanged.
+  # FQ1 merged "Welcher Fehler ist mir am häufigsten passiert?" in here: its last
+  # sentence ("Deshalb forme ich ihn erst vor …") closes the second paragraph. Valentin's
+  # text pass (2026-12-22) has the answer in this form.
   - topic: Backen & Aufbewahren
     tag: ging schief
     question: "Mein Brot geht im Ofen kaum auf."
