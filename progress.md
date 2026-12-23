@@ -2673,3 +2673,8 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - H (Fable, resumed) fixes S2 (home FAQ phone gap under topic 01), S3 (first-screen reveal at 430x900), S4 (starter stage rows 768-899 one rule), K1 (/mehl/ nbsp "Weizen + Dinkel"), K7 (bake mode bottom padding) + SPEC rules. FX also does K6 (bake-mode scripted focus without full frame) and S5 (datenschutz space).
 - For Valentin (morning report): S1 hide the starter plaque on phones (HP: yes), S6 loaf note on landscape tablet 1024x768 touch (does "Tablet" include landscape?), K2 centre the capped wordmark 900-1023, K3 recipe photo height 640-767 (scale only, never crop), K4 step drawing size jump at 856/1304, K5 feeding pictures two-up from 360 (HP: yes), K8 home landscape lead column. H's question 2 sieve rule: HP says fine.
 
+### FX clear fixes done (Opus)
+- bac2563 SP (a): datenschutz space, comma "je nachdem, wie weit" (also br-07/br-08, which the audit missed; round5 expects one FOLD sentence everywhere), "vorausgesetzt, du hast", TEXTE.md re-exported. 3026655 og:image:alt + twitter:image:alt = fullTitle, og:image:type for .jpg. 44d84d8 C1 emptied FAQ tab aria-disabled + skipped by arrows/Home/End; K3 focus back to the step bookmark after bake mode; HP K6 no blue frame on bake-mode open. 0018a4b P1 sheet-flour 113→45 KB, sheet-kraft 81→46 KB (pixel A/B: max 10/255, mean < 1; looks identical). 04e889a tests/nacht-fx.spec.ts + manifest.
+- Assumptions: commas also in br-07/br-08 (same sentence); P1 re-encoded from the current AVIF (the CC0 source downloads are not in the repo).
+- Not done (for Valentin / later): P2 .bin gzip, P7 SVG dedupe, viewport-fit=cover, handwriting font metrics in Safari, "Dinkelvollkorn-Toast", SP (b), OG T3/T4, V1-V7.
+
