@@ -682,6 +682,13 @@ function flourBand(x, y) {
   const wave = 0.5 + 0.5 * Math.cos(2 * Math.PI * turns);
   return smooth((wave - 0.45) / 0.3) * smooth((0.97 - radius) / 0.06);
 }
+/**
+ * How much of the all-white cap behind the cut there is. The risen loaf has
+ * it (1); the loaf that did not rise has none (0): its score never opened, so
+ * the rings of the basket run over the whole top (Valentin, 2026-12-23: "Die
+ * Mehlringe sind aber nur unterhalb des Schnitts").
+ */
+let capFlour = 1;
 /** The flour on a skin point and how thick it lies (thick flour is what cracks). */
 function flourOf(point) {
   if (point.flour !== undefined) return point.flour;
@@ -692,7 +699,7 @@ function flourOf(point) {
     // on the wall the rings of the basket are broad.
     const radius = Math.hypot(x / BAKED.length, y / BAKED.width);
     const behind = y - scoreY(clamp(x, SCORE_FROM, SCORE_TO));
-    const cap = smooth(behind / 0.5) * smooth((0.99 - radius) / 0.05);
+    const cap = capFlour * smooth(behind / 0.5) * smooth((0.99 - radius) / 0.05);
     const streaks = 0.72 + 0.28 * noise2(x * 0.5 + y * 0.25, y * 1.9, 87);
     const patchy = smooth((noise2(x * 0.33, y * 0.33, 88) - 0.2) / 0.25);
     const { turns } = ringPhase(x, y);
@@ -1014,6 +1021,7 @@ console.log(`variant ${NAME}: ${LEVELS.length} levels`);
 // has hardly opened and nothing lifted an ear, but the crust is baked. Its
 // dots are thrown for this state alone; nothing moves.
 if (process.argv.includes('--flat')) {
+  capFlour = 0;
   const FLAT_SHAPE = { length: 12.3, width: 10.8, height: 3.7, girth: 1.05, tilt: RAW_TILT };
   const FLAT_STATE = { shape: FLAT_SHAPE, open: 0.05, ear: 0, brown: 1, rise: 0, t: 0.12 };
   const FLAT_MARGIN = 6; // px of paper round the drawing
