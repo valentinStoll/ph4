@@ -2382,3 +2382,7 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 > - Zeig mir am Ende Vorher-Nachher-Bilder der größten Änderungen und eine Liste, was am Handy weggefallen ist.
 - Plan: wait for U, Z, W, V1 → I6 integration (Opus: gates, red tests, baselines, manifest, mechanical KO fixes, export-texts) → H responsive pass (Fable, sweep 320–1512 in small steps) → HP independent screenshot review (Fable, built nothing of it) → H fixes the findings → before/after board and "am Handy weggefallen" list for Valentin.
 
+### Gärkorb (Valentin, 2026-12-23 ~03:10, verbatim)
+> Gärkorb: In der Stückliste steht pro Menge nur ein Korb mit Maß, kein "oder oval". Bei 0,75× ist es der ovale (25 × 15 × 8 cm), bei 1× der runde (ø 22 cm). Die Form ist egal, es geht um die Größe. Der ovale steht auf der Werkzeugwand deshalb nur für die 0,75×-Menge. Den neuen größeren ovalen lassen wir vorerst weg.
+- Answers open question 6 (no "oder oval"). Sent to W (owns ToolWall): BASKET_HINTS[0.75] "gärkorb oval 25 × 15 × 8 cm"; oval basket on the tool wall only for 0,75× (link ?menge=0.75, "0,75×" marker), T4's shared uses (457ba9a) undone; tests tool-wall, round7:248.
+
