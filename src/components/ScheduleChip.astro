@@ -1,8 +1,10 @@
 ---
 /**
- * Label chip on a schedule segment ("kühlschrank / 12–14 h"), ink on paper
- * (aesthetics 2211), Zeit-Runde5 / Zeit-Mobil2. Positioned by the
- * orientation component; on the black fridge it turns to paper on ink
+ * Label of a schedule segment ("kühlschrank / 12–14 h"): lettering of the
+ * drawing, no plaque (Valentin, 2026-12-23: "Die Plaketten auf dem Balken
+ * sehen noch off aus. Dem Stil anpassen."). The type only (mono 10px, two
+ * lines); the orientation component places it and gives it its ground: on
+ * the lying bar a recess in the fill, beside the standing bar a rule
  * (ScheduleBar.css).
  */
 interface Props {
@@ -22,9 +24,6 @@ const { label, duration } = Astro.props;
 <style>
   .schedule__chip {
     display: inline-block;
-    padding: 3px 6px;
-    background: var(--chip-bg);
-    border: 1px solid var(--ink);
     font-family: var(--font-mono);
     font-size: 10px;
     line-height: 1.25;

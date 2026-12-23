@@ -248,7 +248,12 @@ test('fridge is the one black, the oven stays light, the frame is 2px', async ({
   }
 });
 
-test('the fridge label stands in paper on black, the others in ink on paper', async ({ page }) => {
+// Valentin, 2026-12-23: "Die Plaketten auf dem Balken sehen noch off aus. Dem
+// Stil anpassen." The labels are lettering in a recess of the fill now: no
+// frame, the segment's own ground (white, or ink in the night).
+test('the labels stand in a recess of the fill: ink on white, paper on black in the fridge', async ({
+  page,
+}) => {
   test.skip(
     await isMobile(page),
     'on the lying bar only; the standing bar has its labels beside it',
@@ -263,13 +268,21 @@ test('the fridge label stands in paper on black, the others in ink on paper', as
           kind: segment.getAttribute('data-kind'),
           colour: chip.color,
           ground: chip.backgroundColor,
+          segmentGround: getComputedStyle(segment).backgroundColor,
+          frame: chip.borderTopWidth,
         };
       }),
   );
   const fridge = chips.find((chip) => chip.kind === 'fridge')!;
-  const other = chips.find((chip) => chip.kind !== 'fridge')!;
-  expect(fridge.colour).toBe(other.ground);
-  expect(fridge.ground).toBe(other.colour);
+  const others = chips.filter((chip) => chip.kind !== 'fridge');
+  expect(others.length).toBeGreaterThan(0);
+  for (const chip of chips) expect(chip.frame).toBe('0px');
+  for (const chip of others) {
+    expect(chip.ground).toBe('rgb(255, 255, 255)');
+    expect(chip.colour).toBe(fridge.ground);
+  }
+  expect(fridge.ground).toBe(fridge.segmentGround);
+  expect(fridge.colour).not.toBe(fridge.ground);
 });
 
 test('mobile notes are centred on their own hour (no drift below the tick)', async ({ page }) => {

@@ -8,7 +8,6 @@
 
 .schedule {
   --bar-height: 46px;
-  --chip-bg: var(--paper);
   margin: 0;
   color: var(--ink);
 }
@@ -118,11 +117,32 @@
     0 0 / 12px 7px;
 }
 
-/* On the black night the label stands in paper on a plain black plate, so the dots stay out of the letters. */
+/*
+ * Labels on the lying bar (Valentin, 2026-12-23: "Die Plaketten auf dem
+ * Balken sehen noch off aus. Dem Stil anpassen."): no plaque laid on the bar
+ * but lettering in the drawing. As on a drawn section, the fill is left out
+ * around the words: a recess in the segment's own ground, no frame. White
+ * under hatch, dots and cooling (the ground of the fills has no token, SPEC
+ * §6), ink in the black night, where the words stand in paper.
+ */
+.sh__segment .schedule__chip {
+  padding: 2px 6px;
+  background: #fff;
+}
+
 .sh__segment.schedule__fill--fridge .schedule__chip {
-  border-color: transparent;
   background: var(--ink);
   color: var(--paper);
+}
+
+/*
+ * Beside the standing bar there is no fill to leave out: the words stand on
+ * the sheet behind a thin rule, built like the day labels under the lying bar.
+ */
+.schedule .sv__chip-anchor .schedule__chip {
+  padding-left: 6px;
+  border-left: var(--rule-thin) solid var(--ink);
+  line-height: 1.4;
 }
 
 .schedule__segment {
