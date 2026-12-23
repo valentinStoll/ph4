@@ -2306,3 +2306,11 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Questions for Valentin: "?" field under the veil or brighter pure iron; G-6 practically invisible on phones, keep?
 - Open: e5-seitenweit:112 on / (unclassed link 20 px, likely T2's Mehl-Seite link); aesthetik tests and full suite not run; SPEC lacks G-1–G-6 and fifth row. Baselines home, starter, mehl, recipe-br-01*, 404, legal titles; manifest CSS, starter HTML, og/starter.jpg. Copy ei.
 
+### T4 done (Opus)
+- ee1b629 bake hints: 1.5× "backzeit grob 10–15 min länger", 2× "backzeit pro laib wie bei 1×. der zweite laib wartet im kühlschrank." without ", schätzung" (isBakeTimeEstimate in site.ts).
+- 56018dc focaccia doneness cue in both plans (PDF "bis oben goldbraun + boden knusprig"); ciabatta same-day bulk 6 h (plan +0.75 h, "ca. 8 h" kept; overnight stays 3–4 h); starter "2–4 h"; toast overnight: dough in the evening (feed 21:00 eve, 14:00; Kochstück 16:30, autolyse 17:30, bulk 18:15, shape 21:45, fridge 22:15 drawn 10 h, proof 08:15, oven 11:15; "ca. 21 h" kept); Dinkel hand note no draft.
+- 457ba9a oval basket on the tool wall at BR-01–04 like the round one. d943562 draft marks off on all document texts; microscope caption "Der Starter unter dem Mikroskop" (shown lowercase).
+- Marks kept: own drafts and texts outside parts 4–6 (equipment link text, pot rule, bake-mode words, 404 button, "faustregel", screen-reader texts, 404 soll/ist, loaf drawing words, plate words, focaccia/ciabatta photos and sizes).
+- Questions for Valentin: toast overnight leaves 17 h between the eve feed and the 14:00 feed, ok or feed first in the morning? Parts list "gärkorb rund ø 22 cm oder oval"? Baker sentence "Er wackelt dann…" not built (not decided).
+- Open: 2× sheet line now reads "… 220 °C · pro laib wie bei 1×…" (sheet cuts "backzeit ") → check in I6; export-texts still has old bake hints and caption. Red already on HEAD: pdf.spec:490, schedule:97 (T1), schedule:378 laptop, home:117 hover photo, nacht-pdf:83/:110 ("topf 50 min", overflow). Baselines many (see report). Copies t4, t4h.
+

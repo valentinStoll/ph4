@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| T4 (Opus) | baker decisions, toast overnight plan, draft marks off, microscope caption, oval basket uses | recipes, scaling, starter content, FAQ, tools.ts/lib |
 | U Umbrüche (Fable) | recipe head with the longer names, line-break pass on all pages (phones first) | src/pages/rezepte/[slug].astro head, ObjectTag/PageHero styles, above-the-fold/einbau-e1 specs |
 
 ## Anfragen
@@ -32,6 +31,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| T4 (Opus) | baker answers, toast overnight, draft marks off, microscope caption, oval basket | ee1b629, 56018dc, 457ba9a, d943562 |
 | EI (Fable) | cast iron G-1–G-6, type plate fifth row | 953cc1e, 59e1578 |
 | T3 PDF (Opus) | part 6 texts on sheet A, tip drafts, column head | 76615c4, e88514e |
 | G Grafiken (Fable) | seed crust and finger test drawings, focaccia bake in the pot, Dellen in the pot | be94f5c, c6f57b9, 0f66b14 |
