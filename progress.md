@@ -2721,3 +2721,19 @@ Assumptions
 - Phones keep Valentin's earlier fallback: seven parts one size, the pot longer (one size for all eight would add about 175px of blank paper to the other seven).
 - 768–809px: the sheet drawing at 5px per cm (as on phones); beside the large drawing the title block would be 190px wide and its names would overflow.
 - Confirmed by Valentin (2026-12-23, ~13:55): "Equipment: Passt so, wie es jetzt ist, auch der Bräter und die Höhe am Handy."
+
+### Morning report points 1–6 built (Fable, M16, 2026-12-23)
+- Valentin's decisions on docs/morgenbericht-2026-12-23.md section 2, points 1–6 (review HP: S1, S6, K2, K3, K5). Rules in docs/SPEC.md §1 "Widths in between".
+- 1 Starter plate: gone on phones, upright and lying (starter.astro, `MOBILE_QUERY`); the head keeps no room for it. Tablets keep it (plaque at 768px, growing to 1024px).
+- 2 Loaf note: hidden on every touch screen (HomeIntro.astro, `(hover: none) and (pointer: coarse)`), so also on a lying tablet; a laptop of the same width keeps it.
+- 3 Wordmark: in the tablet layout (768–1023px, height ≥ 650px) the block of wordmark, loaf, note and lead stands in the middle where the first screen limits the wordmark (`--front-shift`, index.astro and HomeIntro.astro).
+- 4 Recipe photo: in the phone layout the picture's height is capped by the first screen (`--hero-photo-cap`, rezepte/[slug].astro); the frame gets narrower by the photo's own ratio (`--hero-photo-ratio`), the photo is never cut. 640–767 × 800: 577px wide instead of 604–731px, the dimension label ends 12px above the bar.
+- 5 Feeding pictures: two side by side from 360px on (container 320px, starter.astro).
+- 6 Sieve rule on /mehl/: confirmed, no change; recorded as decided in SPEC.
+- Tests: tests/nacht-h.spec.ts (points 2–5), starter-schild.spec.ts (point 1), step-carousel.spec.ts (360/375 two-up). Baseline starter-mobile, aesthetik manifest. Board .shots/morgen-1-6/vergleich.html.
+
+Assumptions
+- Point 3: the rule is the formula `(row − 1.44 × wordmark) / 2` in the whole tablet layout, not a switch at 900px: at 800px height it starts at about 790px, so 900–1023px is centred as decided and nothing jumps at 900px. Lower windows are centred from 768px on.
+- Point 4: the rule is the height of the first screen, without a lower width limit: at 800px height it acts from about 615px on (no step at 640px); upright phones are not touched (photo lower than the cap). Head allowance 249px (two-line description, one-line name); a two-line name at these widths would put the label under the bar again.
+- Point 5: under 384px the frame is narrower than the drawing (164px). Clipping, as proposed by H ("loses 4px of ground line"), does not work: at 360px it is 6px per side and the label "starter" ran over the frame. The drawing follows the frame's width there instead (360px: 152px, 93 %), against the family rule "never scaled" for these 24px of width only. Alternative for Valentin: move the labels in drawing 07 (file of the hands agent, not touched).
+- Point 2: "tablet" is read as touch screen; touch laptops with a mouse as first pointer keep the note.

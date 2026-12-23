@@ -90,6 +90,24 @@ function heroHeight(path: string): number {
 }
 // The rule is shared with the flour finder's photo at a name (src/lib/variantPhotos.ts).
 const photosPerVariant = hasPhotosPerVariant(recipe);
+/**
+ * Width per height of the tallest picture the head can show (a photo's own
+ * ratio; the dimension sheet and the placeholder are 4:3). Where the window
+ * limits the picture's height, the frame takes its width from this, so a
+ * photo is only ever shown smaller, never cut.
+ */
+const heroPhotoPaths = photosPerVariant
+  ? recipe.variants.flatMap((variant) => (variant.photo ? [variant.photo] : []))
+  : recipe.photos
+    ? [recipe.photos.loaf]
+    : [];
+const heroNarrowestRatio = Math.min(
+  4 / 3,
+  ...heroPhotoPaths.map((path) => {
+    const photo = resolvePhoto(path);
+    return photo.width / photo.height;
+  }),
+);
 const photosPending = hasPendingPhotos(recipe);
 /**
  * Crumb frames: one per variant whenever there is more than one, so the
@@ -268,7 +286,11 @@ const pdfLinkData = {
         ))}
         {!recipe.published && <DraftTag class="recipe-hero__draft" />}
       </Fragment>
-      <figure slot="visual" class="recipe-hero__photo">
+      <figure
+        slot="visual"
+        class="recipe-hero__photo"
+        style={`--hero-photo-ratio: ${heroNarrowestRatio.toFixed(4)}`}
+      >
         {photosPerVariant ? (
           recipe.variants.map((variant) =>
             variant.photo ? (
@@ -810,6 +832,24 @@ const pdfLinkData = {
         :has(:global(img), :global(.photo-placeholder))
       ) {
       padding-bottom: 0;
+    }
+
+    /* Wide phone layout (a folded-out phone, a narrow window; Valentin,
+     * 2026-12-23: "Das Rezeptfoto wird zwischen 640 und 767 px kleiner, damit
+     * die Leiste der Stückliste nichts verdeckt. Nur verkleinert, nie
+     * beschnitten."): the picture is at most as tall as the first screen
+     * holds between the head (249px with a two-line description) and the
+     * bar of the Stückliste, with the room of the dimension line (48px) and
+     * 16px of air above the bar. The frame gets narrower, the photo in it
+     * keeps its own ratio; left-aligned as on the lying phone. On an
+     * upright phone the picture is lower than that anyway: nothing changes
+     * there. Never under 260px, also in a very low window. */
+    .recipe-hero__photo {
+      --hero-photo-cap: max(
+        260px,
+        100svh - 249px - 48px - 16px - var(--parts-bar-height, 56px) - var(--rule)
+      );
+      width: min(100%, calc(var(--hero-photo-cap) * var(--hero-photo-ratio, 4 / 3)));
     }
 
     /* Phone landscape: photo at most 52vh tall (SPEC §5), 4:3, left-aligned. */

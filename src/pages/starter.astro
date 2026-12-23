@@ -15,8 +15,9 @@
  * "Oben p3."), from 1024px on, its right edge on the right end of the rhythm
  * rows under it (Valentin, 2026-12-22, after it stood on their labels: "Das
  * Schild ist jetzt zu weit links, und oben wirkt alles sehr eng."); narrower
- * windows show it as a small plaque, phones under the subtitle at the right
- * ("kann ganz klein noch irgendwo sein, als kleine Plakette"). In the aside,
+ * windows show it as a small plaque ("kann ganz klein noch irgendwo sein,
+ * als kleine Plakette"), phones not at all (Valentin, 2026-12-23: "Die
+ * Starter-Plakette am Handy fällt weg."). In the aside,
  * under the photo of the starter from above, is the
  * same starter one step closer: the culture under the microscope
  * (starter/CultureField.astro; "p4 bitte unten noch irgendwo einbauen").
@@ -259,9 +260,10 @@ const cardFields = [
     --hero-tag-line: max(var(--tag-ink) * var(--hero-title-size) + 24px, 424px);
   }
 
-  /* The type plate (PageHero, slot `end`). Its default, for phones and very
-   * low windows: a small plaque, as wide as the small tag of the phones, at
-   * the right end of the head, its bottom on the bottom of the subtitle. */
+  /* The type plate (PageHero, slot `end`). Its default, for very low
+   * windows: a small plaque, as wide as the small tag of the phones, at the
+   * right end of the head, its bottom on the bottom of the subtitle. Phones
+   * show no plate (below). */
   .starter-page :global(.page-hero__text) {
     position: relative;
   }
@@ -329,16 +331,13 @@ const cardFields = [
     }
   }
 
-  /* Phones: under the subtitle at its right end, over the free space above
-   * the jar's scale; the head makes room for it. */
+  /* Phones, upright and lying: no plate (Valentin, 2026-12-23: "Die
+   * Starter-Plakette am Handy fällt weg."; at 104px its words could not be
+   * read). Its values stand in the list "Fütterung", its code beside the
+   * title. */
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .starter-page :global(.page-hero) {
-      padding-bottom: calc(10px + 85px + 14px);
-    }
-
     .starter-page :global(.page-hero__end) {
-      top: calc(100% + 10px);
-      bottom: auto;
+      display: none;
     }
   }
 
@@ -416,8 +415,12 @@ const cardFields = [
    * The frames share the width of the column; the drawing keeps its drawn
    * size (164 × 184px), centred in its frame, the picture stays 192px high.
    * Four in a row where each frame is at least 176px wide (laptop, 1280 and
-   * up), two by two where two of 168px fit (tablets, most phones), one under
-   * the other below that (narrow phones): never scaled, never cut. */
+   * up), two by two below that, from 360px on (Valentin, 2026-12-23: "Die
+   * Fütterungsbilder stehen am Handy ab 360 px zu zweit nebeneinander.").
+   * Under 384px a frame is up to 12px narrower than the drawing: there the
+   * drawing follows the frame's width (at 360px 152 of 164px), whole, so
+   * the label "starter" stays inside the frame. From 384px on it is never
+   * scaled. */
   .starter-work__feeding {
     margin-top: 22px;
     container-type: inline-size;
@@ -433,9 +436,16 @@ const cardFields = [
     grid-template-columns: minmax(0, 1fr);
   }
 
-  @container (min-width: 348px) {
+  @container (min-width: 320px) {
     .starter-work__feeding :global(.step-graphic__frames) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container (min-width: 320px) and (max-width: 347px) {
+    .starter-work__feeding :global(.step-graphic__frame .drawing) {
+      max-width: 100%;
+      height: auto;
     }
   }
 

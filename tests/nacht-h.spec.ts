@@ -253,3 +253,217 @@ test.describe('flour page: blend names', () => {
     expect(lines).toBeLessThanOrEqual(2);
   });
 });
+
+// Morning report 2026-12-23, points 1 to 5 (Valentin's decisions on the open
+// questions of review HP: S1, S6, K2, K3, K5). Point 1, the starter plate on
+// phones, is in tests/starter-schild.spec.ts; point 5, the feeding pictures,
+// in tests/step-carousel.spec.ts and below.
+
+test.describe('home: the loaf note on touch screens', () => {
+  const note = '.home-intro__loaf .home-intro__note';
+
+  test('point 2: a tablet shows no loaf note, lying or upright', async ({ page }, testInfo) => {
+    // The phone project is a touch screen (hover: none, pointer: coarse).
+    test.skip(testInfo.project.name !== 'mobile', 'touch screen');
+    for (const [width, height] of [
+      [1024, 768],
+      [768, 1024],
+      [1180, 820],
+      [820, 1180],
+      [1366, 1024],
+      [1024, 1366],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(basePath());
+      await expect(page.locator(note), `${width}×${height}`).toBeHidden();
+      // The wordmark note stays.
+      await expect(page.locator('.home-wordmark-note:visible'), `${width}×${height}`).toHaveCount(
+        1,
+      );
+    }
+  });
+
+  test('point 2: a laptop of the same width keeps it', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'mouse');
+    for (const [width, height] of [
+      [1024, 768],
+      [1280, 800],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(basePath());
+      await expect(page.locator(note), `${width}×${height}`).toBeVisible();
+    }
+  });
+});
+
+test.describe('home: the wordmark in a wide, low window', () => {
+  async function measureFront(page: Page) {
+    return page.evaluate(() => {
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+      const wordmark = document.querySelector('.home-wordmark')!;
+      const size = parseFloat(getComputedStyle(wordmark).fontSize);
+      // The letters start 0.03em inside the wordmark's box and are 1.44em wide.
+      const left = wordmark.getBoundingClientRect().left + 0.03 * size;
+      const front = box('.home-front');
+      return {
+        size,
+        before: left - front.left,
+        after: front.right - (left + 1.44 * size),
+        loaf: box('.home-intro__loaf').left - left,
+        lead: box('.home-intro__lead').left - left,
+        scroll: document.documentElement.scrollWidth,
+      };
+    });
+  }
+
+  test('point 3: 900 to 1023px it stands in the middle, loaf and lead with it', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'sets its own widths');
+    await page.goto(basePath());
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [900, 960, 1000, 1023]) {
+      await resize(page, width, 800);
+      const front = await measureFront(page);
+      const where = `${width}px`;
+      // Limited by the first screen: narrower than the row, the same room on both sides.
+      expect(front.before, where).toBeGreaterThan(20);
+      expect(Math.abs(front.before - front.after), where).toBeLessThanOrEqual(1.5);
+      // The loaf keeps its place on the letters (0.2em), the lead starts under the "p".
+      expect(front.loaf, where).toBeCloseTo(0.2 * front.size, 0);
+      expect(Math.abs(front.lead), where).toBeLessThanOrEqual(1);
+      expect(front.scroll, where).toBe(width);
+    }
+  });
+
+  test('point 3: no step on the way, and nothing moves where the wordmark fills the row', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'sets its own widths');
+    await page.goto(basePath());
+    await page.evaluate(() => document.fonts.ready);
+    let previous: number | null = null;
+    for (let width = 768; width <= 1023; width += 15) {
+      await resize(page, width, 800);
+      const front = await measureFront(page);
+      // 15px more window: at most half of it on each side.
+      if (previous !== null) {
+        expect(front.before - previous, `${width}px`).toBeGreaterThanOrEqual(-0.5);
+        expect(front.before - previous, `${width}px`).toBeLessThanOrEqual(8);
+      }
+      previous = front.before;
+    }
+    // An upright tablet: the wordmark fills the row, at its left edge.
+    await resize(page, 768, 1024);
+    const upright = await measureFront(page);
+    expect(Math.abs(upright.before)).toBeLessThanOrEqual(1);
+    expect(Math.abs(upright.after)).toBeLessThanOrEqual(1);
+  });
+});
+
+test.describe('recipe: the photo in the wide phone layout', () => {
+  const recipes = ['br-03-weizenroggenbrot', 'br-05-sauerteig-toast'];
+
+  async function measurePhoto(page: Page) {
+    return page.evaluate(() => {
+      const figure = document.querySelector('.recipe-hero__photo')!;
+      const image = [...figure.querySelectorAll<HTMLImageElement>('img.recipe-hero__img')].find(
+        (candidate) => candidate.getClientRects().length > 0,
+      )!;
+      const shown = image.getBoundingClientRect();
+      const label = figure.querySelector('[data-dimension-label]')!.getBoundingClientRect();
+      const style = getComputedStyle(image);
+      return {
+        width: shown.width,
+        column: figure.parentElement!.getBoundingClientRect().width,
+        shownRatio: shown.width / shown.height,
+        fileRatio: image.naturalWidth / image.naturalHeight,
+        fit: style.objectFit,
+        labelEnd: label.bottom,
+        bar: document.querySelector('.parts-bar')!.getBoundingClientRect().top,
+      };
+    });
+  }
+
+  test('point 4: 640 to 767px the bar of the Stückliste leaves the dimension line free; the photo is smaller, never cut', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'sets its own widths');
+    for (const recipe of recipes) {
+      for (const width of [640, 700, 767]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(`${basePath()}rezepte/${recipe}/`);
+        await page.evaluate(() => document.fonts.ready);
+        await page.locator('img.recipe-hero__img:visible').evaluate(async (image) => {
+          await (image as HTMLImageElement).decode();
+        });
+        const photo = await measurePhoto(page);
+        const where = `${recipe} ${width}px`;
+        expect(page.viewportSize()!.height - photo.bar, where).toBeGreaterThan(40);
+        expect(photo.labelEnd, where).toBeLessThanOrEqual(photo.bar - 8);
+        // Smaller than the column, in the file's own ratio.
+        expect(photo.width, where).toBeLessThan(photo.column - 10);
+        expect(photo.width, where).toBeGreaterThan(400);
+        expect(Math.abs(photo.shownRatio / photo.fileRatio - 1), where).toBeLessThan(0.01);
+        expect(['fill', 'contain'], where).toContain(photo.fit);
+      }
+    }
+  });
+
+  test('point 4: on an upright phone the photo is as wide as the column, as before', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile', 'phone layout');
+    for (const [width, height] of [
+      [360, 640],
+      [390, 844],
+      [430, 932],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(`${basePath()}rezepte/${recipes[0]}/`);
+      const photo = await measurePhoto(page);
+      expect(photo.width, `${width}×${height}`).toBeCloseTo(width - 36, 0);
+    }
+  });
+});
+
+test.describe('starter: the feeding pictures on narrow phones', () => {
+  test('point 5: two side by side from 360px on, every label inside its frame', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile', 'phone layout');
+    for (const width of [360, 375, 384, 393, 412]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(`${basePath()}starter/`);
+      await page.evaluate(() => document.fonts.ready);
+      const frames = await page
+        .locator('[data-starter-feeding] .step-graphic__frame')
+        .evaluateAll((elements) =>
+          elements.map((frame) => {
+            const box = frame.getBoundingClientRect();
+            const inner = {
+              left: box.left + frame.clientLeft,
+              right: box.left + frame.clientLeft + frame.clientWidth,
+            };
+            const drawing = frame.querySelector('svg.drawing')!.getBoundingClientRect();
+            const labels = [...frame.querySelectorAll('svg.drawing text')].map((label) =>
+              label.getBoundingClientRect(),
+            );
+            return {
+              top: Math.round(box.top),
+              drawingInside: drawing.left >= inner.left - 0.5 && drawing.right <= inner.right + 0.5,
+              labelRoom: Math.min(99, ...labels.map((label) => inner.right - label.right)),
+            };
+          }),
+        );
+      const where = `${width}px`;
+      expect(frames, where).toHaveLength(4);
+      expect(new Set(frames.map((frame) => frame.top)).size, where).toBe(2);
+      for (const frame of frames) {
+        expect(frame.drawingInside, where).toBe(true);
+        expect(frame.labelRoom, where).toBeGreaterThanOrEqual(2);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), where).toBe(width);
+    }
+  });
+});

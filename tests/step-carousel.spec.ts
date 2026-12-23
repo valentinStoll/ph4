@@ -760,7 +760,9 @@ test('starter page: the four frames of drawing 07 lie spread out, no carousel; t
   await expect(feeding.locator('.step-graphic__title')).toHaveCount(0);
   const widths = testInfo.project.name.startsWith('mobile')
     ? [
-        [360, 1],
+        // Valentin, 2026-12-23: two side by side from 360px on.
+        [360, 2],
+        [375, 2],
         [390, 2],
       ]
     : [
@@ -815,8 +817,15 @@ test('starter page: the four frames of drawing 07 lie spread out, no carousel; t
       0,
     );
     for (const box of layout.boxes) {
-      // The drawing keeps its drawn size, inside its frame.
-      expect(box.drawing, where).toEqual([164, 184]);
+      // The drawing keeps its drawn size, inside its frame. Under 384px the
+      // frame is narrower than the drawing: there it follows the frame, whole.
+      if (width >= 384) {
+        expect(box.drawing, where).toEqual([164, 184]);
+      } else {
+        expect(box.drawing[0], where).toBeCloseTo(box.width - 4, 0);
+        expect(box.drawing[0], where).toBeGreaterThanOrEqual(152);
+        expect(box.drawing[1] / box.drawing[0], where).toBeCloseTo(184 / 164, 2);
+      }
       expect(box.drawingInside, where).toBe(true);
     }
     expect(layout.animations, where).toBe(0);

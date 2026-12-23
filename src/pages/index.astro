@@ -268,6 +268,13 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
         calc((100svh - 190px) / (var(--loaf-y) + var(--loaf-w) * 581 / 900))
       );
       --front-note-end: calc(var(--front-loaf-end) + 126px);
+      /* Where the first screen limits the wordmark (a wide, low window:
+       * 900 to 1023px on a laptop) the block of wordmark, loaf, note and
+       * lead is narrower than the row. It stands in the middle, under the
+       * navigation (Valentin, 2026-12-23: "Der Schriftzug steht zwischen 900
+       * und 1023 px in der Mitte."). Nothing where it fills the row, so no
+       * step at either end of its growth. */
+      --front-shift: max(0px, (100cqw - 1.44 * var(--wm)) / 2);
     }
 
     .home-wordmark-row :global(.home-wordmark-note--wide) {
@@ -275,7 +282,12 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     }
 
     .home-wordmark-row :global(.home-wordmark-note--narrow) {
+      --anchor-x: calc(17px + var(--front-shift));
       display: flex;
+    }
+
+    .home .home-front :global(.home-wordmark) {
+      margin-left: calc(-0.03em + var(--front-shift));
     }
   }
 

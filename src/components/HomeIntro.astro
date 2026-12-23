@@ -13,7 +13,8 @@
  * under "pH" on the left. Phones and tablets upright: the loaf overlaps the
  * wordmark's lower edge, the whole loaf on the first screen, the lead below;
  * the loaf note has no room above the ear there and is left out, as in the
- * approved draft (only the wordmark note stays).
+ * approved draft (only the wordmark note stays). Touch screens show no loaf
+ * note at any width (tablets lying, Valentin 2026-12-23).
  */
 import OvenSpringLoaf from './OvenSpringLoaf.astro';
 import DimensionLine from './DimensionLine.astro';
@@ -184,11 +185,27 @@ import LoafSign from '../aesthetik/2208-loaf-sign/LoafSign.astro';
       padding-bottom: var(--space-xl);
     }
 
+    /* `--front-shift` (index.astro): the block stands in the middle of the
+     * row where the first screen limits the wordmark. */
     .home-intro__text {
       max-width: 60ch;
+      margin-left: var(--front-shift, 0px);
       padding-top: calc(var(--front-note-end) - 8px - 0.82 * var(--wm));
     }
 
+    .home-intro__loaf {
+      left: calc(var(--loaf-x) * var(--wm) + var(--front-shift, 0px));
+    }
+
+    .home-intro__loaf-art :global(.home-intro__note) {
+      display: none;
+    }
+  }
+
+  /* Tablets, also lying (Valentin, 2026-12-23: "Die Notiz am Laib fehlt auch
+   * auf dem quer gehaltenen Tablet."): no loaf note on a touch screen at any
+   * width. A laptop of the same width keeps it. */
+  @media (hover: none) and (pointer: coarse) {
     .home-intro__loaf-art :global(.home-intro__note) {
       display: none;
     }

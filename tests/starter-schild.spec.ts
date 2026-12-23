@@ -28,11 +28,12 @@ async function openStarter(page: import('@playwright/test').Page) {
   await page.evaluate(() => window.scrollTo(0, 0));
 }
 
-test('plate: code, rivets and the values of the list "Fütterung"', async ({ page }) => {
+test('plate: code, rivets and the values of the list "Fütterung"', async ({ page }, testInfo) => {
   await openStarter(page);
   const plate = page.locator(PLATE);
   await expect(plate).toHaveCount(1);
-  await expect(plate).toBeVisible();
+  // Phones show no plate (Valentin, 2026-12-23); its markup is the same.
+  if (!testInfo.project.name.startsWith('mobile')) await expect(plate).toBeVisible();
   await expect(plate).toHaveAttribute('role', 'group');
   await expect(plate).toHaveAttribute('aria-label', `Typenschild ${field('code')}`);
   await expect(plate.locator('.type-plate__code')).toHaveText(field('code'));
@@ -78,7 +79,9 @@ test('plate: code, rivets and the values of the list "Fütterung"', async ({ pag
   expect(await plate.innerText()).not.toMatch(/ph\s?4|ph-wert/i);
 });
 
-test('date: the built page holds a date, the script writes today over it', async ({ page }) => {
+test('date: the built page holds a date, the script writes today over it', async ({
+  page,
+}, testInfo) => {
   // Without the script: the day of the build, in the format of the plate.
   const html = readFileSync('dist/starter/index.html', 'utf8');
   const built = html.match(
@@ -93,6 +96,8 @@ test('date: the built page holds a date, the script writes today over it', async
   const date = page.locator(DATE);
   await expect(date).toHaveText('05.03.2031');
   await expect(date).toHaveAttribute('datetime', '2031-03-05');
+  // Phones show no plate: nothing to measure there.
+  if (testInfo.project.name.startsWith('mobile')) return;
   const before = (await page.locator(PLATE).boundingBox())!;
   const dateBefore = (await date.boundingBox())!;
 
@@ -183,37 +188,36 @@ test('wide windows: the plate at its drawn size, clear of title, subtitle and ta
   }
 });
 
-test('phones: a small plaque under the subtitle, no overflow', async ({ page }, testInfo) => {
+// Valentin, 2026-12-23 (morning report, point 1): "Die Starter-Plakette am
+// Handy fällt weg." It was 104px wide there and could not be read.
+test('phones: no plate, upright and lying; the head keeps no room for it', async ({
+  page,
+}, testInfo) => {
   test.skip(!testInfo.project.name.startsWith('mobile'), 'phone layout');
   await openStarter(page);
   for (const [width, height] of [
     [360, 740],
+    [375, 812],
     [390, 844],
     [430, 932],
+    [700, 800],
+    [844, 390],
   ]) {
     await page.setViewportSize({ width, height });
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
     const where = `${width}×${height}`;
-    // Under a loaded run the phone layout can settle a frame later; retry the
-    // geometry until it holds.
+    await expect(page.locator(PLATE), where).toBeHidden();
     await expect(async () => {
-      const plate = (await page.locator(PLATE).boundingBox())!;
-      expect(plate.width, where).toBeLessThanOrEqual(110);
-      expect(plate.x, where).toBeGreaterThanOrEqual(0);
-      expect(plate.x + plate.width, where).toBeLessThanOrEqual(width - 16);
+      // The jar follows the head: no gap of the plaque's height (it was 109px).
+      const hero = (await page.locator('.page-hero').boundingBox())!;
       const subtitle = (await page.locator('.page-hero__subtitle').boundingBox())!;
-      const tag = (await page.locator('.page-hero__tag').boundingBox())!;
-      const jar = (await page.locator('.starter-page__jar').boundingBox())!;
-      expect(plate.y, where).toBeGreaterThanOrEqual(subtitle.y + subtitle.height + 4);
-      expect(plate.y, where).toBeGreaterThanOrEqual(tag.y + tag.height + 4);
-      expect(plate.y + plate.height, where).toBeLessThanOrEqual(jar.y - 8);
+      expect(hero.y + hero.height - (subtitle.y + subtitle.height), where).toBeLessThanOrEqual(40);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
         where,
       ).toBeLessThanOrEqual(0);
     }).toPass({ timeout: 5_000 });
-    // Small, but its words are still there for screen readers.
-    await expect(page.locator(PLATE)).toHaveAttribute('aria-label', /Typenschild/);
-    await expect(page.locator(`${PLATE} dd`).nth(1)).toHaveText(field('flour'));
   }
+  // The values of the plate are still on the page: the list "Fütterung".
+  await expect(page.locator('.starter-aside .parts-list').first()).toContainText(field('flour'));
 });
