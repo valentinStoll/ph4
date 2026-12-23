@@ -2794,3 +2794,6 @@ Assumptions
 - "Registerreiter kleiner": plate about 32px with Display 16px; on phones the tabs stay two by two at 36px. Under 380px the tab padding is 6px so "Backen & Aufbewahren" keeps to one line.
 - The safe-area insets added for the phone dialog (uncommitted, last morning points) have nothing left to pad: the answer stands in the page and follows `--page-margin`.
 - Left alone: `.faq-item` selectors in src/styles/type.css (file of the K agents) and in the aesthetics test variants 2309/2402/2405 (dead, they style markup that is gone).
+
+### Hands v2 and FAQ draft B accepted (Valentin, 2026-12-23)
+- "Die Hände passen, und die FAQ passt auch." (9eacfa70; 540b6183, a8f176dd). Next: finish the overlap sweep, then the dress rehearsal with the full suite.
