@@ -75,6 +75,8 @@ plans:
       - { phase: Tag 2, text: "Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 2 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. Ruhen lassen.", pdf: "auf bemehlte fläche kippen, nicht entgasen, 2 streifen, auf backpapier, leicht lang ziehen, ruhen", duration: "30–40 min", note: "nicht mehr formen, nur teilen. die luft soll im teig bleiben.", noteFactors: [1, 1.5, 2], textByFactor: { "0.5": "Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. Auf Backpapier heben und leicht in die Länge ziehen. Ruhen lassen.", "0.75": "Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. Auf Backpapier heben und leicht in die Länge ziehen. Ruhen lassen.", "1.5": "Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 3 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. Ruhen lassen.", "2": "Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 4 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. Ruhen lassen." }, pdfByFactor: { "0.5": "auf bemehlte fläche kippen, nicht entgasen, auf backpapier, leicht lang ziehen, ruhen", "0.75": "auf bemehlte fläche kippen, nicht entgasen, auf backpapier, leicht lang ziehen, ruhen", "1.5": "auf bemehlte fläche kippen, nicht entgasen, 3 streifen, auf backpapier, leicht lang ziehen, ruhen", "2": "auf bemehlte fläche kippen, nicht entgasen, 4 streifen, auf backpapier, leicht lang ziehen, ruhen" } }
       - { phase: Tag 2, text: "Den Ofen mit Blech und einer Schale Wasser auf 240 °C vorheizen, am besten schon während der Ruhezeit. Die Ciabattas mit dem Backpapier aufs heiße Blech setzen und 10 min mit Dampf backen. Dann die Wasserschale herausnehmen und 10–15 min fertig backen.", pdf: "ofen mit blech + wasserschale auf 240 °C vorheizen · mit papier aufs heiße blech, 10 min mit dampf · wasser raus, 10–15 min fertig", duration: "20–25 min", bake: true }
       - { phase: Tag 2, text: "Auf dem Gitter auskühlen lassen.", pdf: "auf dem gitter auskühlen", duration: "30–40 min" }
+    # Valentin, 2026-12-23 (answer 25): the fridge is drawn as the mean of
+    # 12–16 h (14 h), as in the other plans.
     schedule:
       start: { day: vorabend, clock: "18:00" }
       segments:
@@ -82,12 +84,12 @@ plans:
         - { from: 12, to: 15.5, kind: starter, label: starter, duration: "3–6 h" }
         - { from: 15.5, to: 16.25, kind: dough, label: autolyse, duration: "45 min" }
         - { from: 16.25, to: 19.75, kind: dough, label: stockgare, duration: "3–4 h" }
-        - { from: 19.75, to: 35.75, kind: fridge, label: kühlschrank, duration: "12–16 h" }
-        - { from: 35.75, to: 37.25, kind: dough, label: akklimatisieren, duration: "1–2 h" }
-        - { from: 37.25, to: 37.83, kind: dough, label: ruhen, duration: "30–40 min" }
-        - { from: 37.83, to: 38.21, kind: oven, label: ofen, duration: "20–25 min" }
-        - { from: 38.21, to: 38.79, kind: cool, label: auskühlen, duration: "30–40 min" }
-      ticks: [0, 12, 15.5, 16.25, 16.75, 17.25, 17.75, 18.25, 18.75, 19.75, 35.75, 37.25, 37.83]
+        - { from: 19.75, to: 33.75, kind: fridge, label: kühlschrank, duration: "12–16 h" }
+        - { from: 33.75, to: 35.25, kind: dough, label: akklimatisieren, duration: "1–2 h" }
+        - { from: 35.25, to: 35.83, kind: dough, label: ruhen, duration: "30–40 min" }
+        - { from: 35.83, to: 36.21, kind: oven, label: ofen, duration: "20–25 min" }
+        - { from: 36.21, to: 36.79, kind: cool, label: auskühlen, duration: "30–40 min" }
+      ticks: [0, 12, 15.5, 16.25, 16.75, 17.25, 17.75, 18.25, 18.75, 19.75, 33.75, 35.25, 35.83]
       notes:
         - { at: 0, text: "starter raus, füttern", row: 0, align: left }
         - { at: 12, text: "nochmal füttern", row: 1, align: left }
@@ -95,8 +97,8 @@ plans:
         - { at: 16.25, text: "starter + salz rein", row: 0, align: left }
         - { at: 17.25, text: "falten, nasse hände", row: 1, align: left }
         - { at: 19.75, text: "abdecken, kühlschrank", row: 2, align: left }
-        - { at: 37.25, text: "teilen", row: 1, align: left, factors: [1, 1.5, 2] }
-        - { at: 37.83, text: "ab in den ofen", row: 0, align: right }
+        - { at: 35.25, text: "teilen", row: 1, align: left, factors: [1, 1.5, 2] }
+        - { at: 35.83, text: "ab in den ofen", row: 0, align: right }
 bakeTimeHint: false  # loaf hint does not fit tin/tray bakes, TODO(valentin): eigene werte
 published: true
 ---
