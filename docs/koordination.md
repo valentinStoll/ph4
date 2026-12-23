@@ -21,6 +21,8 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| RM (Opus) | point 4 recipe maths audit, read-only | docs/nacht/rm-rezeptrechnung.md |
+| OG (Opus) | point 7 titles/descriptions/OG audit, read-only | docs/nacht/og-linkvorschau.md |
 | I6 (Opus) | integration of the night round, full suite green | everything listed in the I6 brief |
 
 ## Anfragen
