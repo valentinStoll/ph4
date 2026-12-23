@@ -317,18 +317,21 @@ test.describe('Objektkarte on the recipe pages', () => {
       }
       expect(card.empty, id).toBe(0);
       expect(card.clipped, id).toEqual([]);
-      // Valentin's text pass (2026-12-22): the long names break at their soft
-      // hyphen beside the bread (src/lib/titleBreaks.ts).
-      expect(card.nameLines, id).toBe(
-        !mobile && ['br-02-halbvollkornbrot', 'br-03-weizenroggenbrot'].includes(id) ? 2 : 1,
-      );
+      // Valentin's text pass (2026-12-22) made two names longer; Valentin,
+      // 2026-12-23: "Wenn getrennt werden muss, dann ...", so a break only
+      // where it must be. On the tag the long names stand on one line beside
+      // the bread, one step of the display scale smaller (agent U, ObjectTag).
+      const longName = ['br-02-halbvollkornbrot', 'br-03-weizenroggenbrot'].includes(id);
+      expect(card.nameLines, id).toBe(1);
       if (!mobile) {
         // The soft hyphens of a long name (src/lib/titleBreaks.ts) are no letters.
         const title = (await page.locator('#recipe-title').innerText()).replace(/\u00AD/g, '');
         expect(card.name!.toLowerCase(), id).toBe(title.trim().toLowerCase());
       }
-      // Label 9px, value 11px, object name 20px (hidden on phones).
-      expect(card.sizes, id).toEqual(mobile ? ['11px', '9px'] : ['11px', '20px', '9px']);
+      // Label 9px, value 11px, object name 20px, a long one 16px (hidden on phones).
+      expect(card.sizes, id).toEqual(
+        mobile ? ['11px', '9px'] : ['11px', longName ? '16px' : '20px', '9px'],
+      );
       // A tick smaller than the 256px of the proposals; on phones 104px.
       expect(card.width, id).toBe(mobile ? 104 : 232);
     }

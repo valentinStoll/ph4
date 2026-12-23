@@ -46,9 +46,25 @@
  * head, its bottom on the bottom of the text (the flour page: the grain
  * cross-section). It is laid over the text block's free right half and so never makes
  * the head taller. From 1024px on; narrower windows and phones do not show it.
+ *
+ * `titleFit` (Valentin's text pass, 2026-12-22: "Neue Namen: Sie sind länger
+ * als die alten"; 2026-12-23: "Wenn getrennt werden muss, dann
+ * 'HALB-/VOLLKORNBROT'"): a name with a break of its own
+ * (src/lib/titleBreaks.ts) is set in the page's title size where that fits.
+ * Where it does not, it takes the larger of two sizes: the one at which the
+ * whole name stands on one line, or the one at which its two lines fit the
+ * column's width and, beside a photo with the tag at the heading, the
+ * photo's height (code, title and tag are then no taller than the photo, so
+ * the head is as high as that of a short name). It never breaks elsewhere.
+ *
+ * `tagReserve`: the height of the page's tallest tag in px (a recipe's tag
+ * grows by a row with some flour variants). The tag's spot keeps that
+ * height, so the head never moves on a variant switch (Valentin,
+ * 2026-12-20: nothing may jump); a shorter tag just ends higher.
  */
 import Reveal from './Reveal.astro';
 import type { ObjectTagSpot } from '../lib/objectTagPlacements';
+import type { TitleFit } from '../lib/titleBreaks';
 
 interface Props {
   code: string;
@@ -58,35 +74,53 @@ interface Props {
   titleId?: string;
   /** Where the hang tag of slot `tag` hangs at the title. */
   tagSpot?: ObjectTagSpot;
+  /** Line widths of a title with its own break: the title is sized to fit. */
+  titleFit?: TitleFit;
+  /** Height in px of the tallest tag the page can show at the heading. */
+  tagReserve?: number;
   class?: string;
 }
 
-const { code, title, subtitle, titleId = 'page-title', tagSpot, class: extraClass } = Astro.props;
+const {
+  code,
+  title,
+  subtitle,
+  titleId = 'page-title',
+  tagSpot,
+  titleFit,
+  tagReserve,
+  class: extraClass,
+} = Astro.props;
 const hasVisual = Astro.slots.has('visual');
 const hasTag = Astro.slots.has('tag') && tagSpot !== undefined;
 const hasEnd = Astro.slots.has('end');
 /** Widths of the title's lines in em of its type, for the CSS below. */
-const tagStyle = hasTag
-  ? [
-      `--tag-ink: ${tagSpot.ink}`,
-      tagSpot.last !== undefined && `--tag-last: ${tagSpot.last}`,
-      tagSpot.whole !== undefined && `--tag-whole: ${tagSpot.whole}`,
-      `--tag-phone-whole: ${tagSpot.phone ?? 99}`,
-      `--tag-phone-last: ${tagSpot.phoneLast ?? tagSpot.phone ?? 99}`,
-    ]
-      .filter(Boolean)
-      .join('; ')
-  : undefined;
+const tagStyle = [
+  titleFit && `--title-whole: ${titleFit.whole}`,
+  titleFit && `--title-longest: ${titleFit.longest}`,
+  ...(hasTag
+    ? [
+        tagReserve !== undefined && `--tag-reserve: ${tagReserve}px`,
+        `--tag-ink: ${tagSpot.ink}`,
+        tagSpot.last !== undefined && `--tag-last: ${tagSpot.last}`,
+        tagSpot.whole !== undefined && `--tag-whole: ${tagSpot.whole}`,
+        `--tag-phone-whole: ${tagSpot.phone ?? 99}`,
+        `--tag-phone-last: ${tagSpot.phoneLast ?? tagSpot.phone ?? 99}`,
+      ]
+    : []),
+]
+  .filter(Boolean)
+  .join('; ');
 ---
 
 <section
   class:list={[
     'page-hero',
-    { 'page-hero--visual': hasVisual, 'page-hero--tag': hasTag },
+    { 'page-hero--visual': hasVisual, 'page-hero--tag': hasTag, 'page-hero--fit': titleFit },
     hasTag && `page-hero--tag-${tagSpot.at}`,
     extraClass,
   ]}
-  style={tagStyle}
+  style={tagStyle || undefined}
   aria-labelledby={titleId}
 >
   <div class="page-hero__text">
@@ -159,9 +193,35 @@ const tagStyle = hasTag
     overflow-wrap: break-word;
   }
 
-  /* A name with its own breaks (src/lib/titleBreaks.ts) breaks only there. */
-  .page-hero :global(.page-hero__name--breaks) {
+  /* A name with its own breaks (src/lib/titleBreaks.ts) breaks only there;
+   * so does a fitted name (`titleFit`: at its soft hyphen or its own hyphen). */
+  .page-hero :global(.page-hero__name--breaks),
+  .page-hero--fit :global(.page-hero__name) {
     hyphens: manual;
+  }
+
+  /* A name with its own break, sized to fit (`titleFit`, see the header).
+   * The children measure against the text column (cqw); 2px of air, so a
+   * line that just fits never breaks by rounding. `--title-height-cap` is
+   * the size at which two lines fit the photo's height (set below, where
+   * the tag hangs at the heading; no limit elsewhere). */
+  .page-hero--fit .page-hero__text {
+    container-type: inline-size;
+  }
+
+  .page-hero--fit .page-hero__text > :global(*) {
+    --title-height-cap: 999px;
+    --title-fit-size: min(
+      var(--hero-title-size),
+      max(
+        (100cqw - 2px) / var(--title-whole),
+        min((100cqw - 2px) / var(--title-longest), var(--title-height-cap))
+      )
+    );
+  }
+
+  .page-hero--fit :global(.page-hero__name) {
+    font-size: var(--title-fit-size);
   }
 
   .page-hero__subtitle {
@@ -238,6 +298,27 @@ const tagStyle = hasTag
       );
     }
 
+    /* A fitted title (`titleFit`): the tag's spot follows the fitted size. */
+    .page-hero--fit.page-hero--tag .page-hero__text > :global(*) {
+      --tag-title-size: var(--title-fit-size);
+    }
+
+    /* The tag under a fitted title: two lines of the title (line-height 0.9)
+     * are at most as high as the photo column (photo 4:3, at most 52vh tall,
+     * and the room under it, `--hero-visual-foot`) less the code line with
+     * the title's top margin (28px) and the tag's reserved spot; the spot may
+     * use the hero's bottom gap but for 4px (its margin), and 4px stay free.
+     * (`beside`: the tag hangs a line higher, next to the short last line.) */
+    .page-hero--fit.page-hero--tag-under .page-hero__text > :global(*) {
+      --title-height-cap: calc(
+        (
+            min(105cqw, 52vh) + var(--hero-visual-foot, 0px) - 28px - var(--tag-reserve, 0px) +
+              var(--hero-pad-bottom) - 8px
+          ) /
+          1.8
+      );
+    }
+
     .page-hero--tag .page-hero__subtitle,
     .page-hero--tag .page-hero__meta,
     .page-hero--tag .page-hero__extra {
@@ -273,11 +354,23 @@ const tagStyle = hasTag
       position: relative;
       z-index: 1;
       display: flex;
+      align-items: flex-start;
       grid-area: 3 / 1 / 6 / 2;
       justify-self: start;
       align-self: start;
       margin: calc(-1 * var(--tag-raise)) 0 calc(4px - var(--hero-pad-bottom)) var(--tag-left);
       padding: 0 0 16px 14px;
+    }
+
+    /* The room of the page's tallest tag (`tagReserve`, which counts the
+     * 16px of padding): a strut beside the tag, so the spot is as tall as its
+     * content, never by a minimum of its own (rows that hold a spanning item
+     * with a `min-height` came out taller than needed). */
+    .page-hero__tag::after {
+      content: '';
+      flex: none;
+      width: 0;
+      height: calc(var(--tag-reserve, 16px) - 16px);
     }
 
     /* In the title's row, which starts 8px above the title (its top margin). */

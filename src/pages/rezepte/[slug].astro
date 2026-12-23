@@ -26,13 +26,14 @@ import RecipeToggles from '../../components/RecipeToggles.astro';
 import FlourOverviewNote from '../../components/FlourOverviewNote.astro';
 import { OVERVIEW_NOTE } from '../../lib/overviewNote';
 import { crumbCaption } from '../../lib/crumbCaption';
-import { titleWithBreaks } from '../../lib/titleBreaks';
+import { titleFit, titleWithBreaks } from '../../lib/titleBreaks';
 import PlanToggle from '../../components/PlanToggle.astro';
 import DetailPhoto from '../../components/DetailPhoto.astro';
 import PartsList from '../../components/PartsList.astro';
 import PartsSheet from '../../components/PartsSheet.astro';
 import ObjectTagCard from '../../components/ObjectTagCard.astro';
-import { recipeTagSpot } from '../../lib/objectTagPlacements';
+import { recipeTagHeight, recipeTagSpot } from '../../lib/objectTagPlacements';
+import { bakersFields } from '../../lib/bakersFields';
 import WorkPlan from '../../components/WorkPlan.astro';
 import ScheduleBar from '../../components/ScheduleBar.astro';
 import StippleFilm from '../../components/StippleFilm.astro';
@@ -211,6 +212,16 @@ const loafSheet =
 const heroWithoutPhoto = photosPerVariant
   ? recipe.variants.every((variant) => !variant.photo)
   : !recipe.photos;
+/**
+ * The tag's second row (BakersFields) has one or two rows of fields, by the
+ * flour variant. The head keeps the room of the tallest tag, so nothing
+ * moves on a variant switch.
+ */
+const tagReserve = recipeTagHeight(
+  Math.max(
+    ...recipe.variants.map((variant) => Math.ceil(bakersFields(variant.ingredients).length / 2)),
+  ),
+);
 const partsSheetMode = PARTS_LIST_MOBILE_MODE === 'sheet';
 // Without JS the links point at the default sheet (default plan, 1×);
 // src/lib/recipeControls.ts swaps them for the active plan × factor.
@@ -245,6 +256,8 @@ const pdfLinkData = {
       subtitle={recipe.subtitle}
       titleId="recipe-title"
       tagSpot={recipeTagSpot(recipe.code)}
+      titleFit={titleFit(recipe.title)}
+      tagReserve={tagReserve}
     >
       <ObjectTagCard slot="tag" entry={entry} uid="heading-tag-bread" />
       <Fragment slot="meta">
@@ -497,6 +510,9 @@ const pdfLinkData = {
    * tighter gap above the body and above the description. */
   .recipe {
     --hero-pad-bottom: clamp(16px, 2.5vh, 32px);
+    /* Room under the photo for its dimension line (PageHero sizes a long
+     * name's title against the photo column's height). */
+    --hero-visual-foot: 56px;
   }
 
   .recipe [hidden] {
@@ -505,7 +521,7 @@ const pdfLinkData = {
 
   .recipe-hero__photo {
     position: relative;
-    padding-bottom: 56px;
+    padding-bottom: var(--hero-visual-foot);
   }
 
   /* Round 10, block 62: a hero photo keeps its own ratio (width/height

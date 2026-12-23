@@ -64,8 +64,10 @@ const UNDER_THE_TITLE: ObjectTagSpot = { at: 'under', ink: 99, phone: 99 };
 const RECIPE_TAG_SPOTS: Record<string, ObjectTagSpot> = {
   // "Weizenbrot", one line.
   'BR-01': { at: 'under', ink: 4.56, phone: 4.67 },
-  // "Halbvoll-" / "kornbrot" (src/lib/titleBreaks.ts, Valentin's text pass 2026-12-22).
-  'BR-02': { at: 'under', ink: 3.77, phone: 7.45 },
+  // "Halb-" / "vollkornbrot" (src/lib/titleBreaks.ts; Valentin, 2026-12-23:
+  // "Wenn getrennt werden muss, dann 'HALB-/VOLLKORNBROT'."): the last line
+  // is the long one.
+  'BR-02': { at: 'under', ink: 5.5, phone: 7.45 },
   // "Weizen-" / "roggenbrot": the last line is the long one.
   'BR-03': { at: 'under', ink: 4.67, phone: 7.57 },
   // "Saatenbrot", one line.
@@ -76,6 +78,18 @@ const RECIPE_TAG_SPOTS: Record<string, ObjectTagSpot> = {
   'BR-06': { at: 'under', ink: 3.46, phone: 3.54 },
   'BR-07': { at: 'under', ink: 3.28, phone: 3.37 },
 };
+
+/**
+ * Height in px of a recipe's tag at the heading with its 16px of room below
+ * (PageHero, `tagReserve`): strip, name row, the rows of the hydration and
+ * flour fields (`bakersRows`, one or two), two rows of sheet fields. The
+ * card's rows are 37px (ObjectTag). tests/texte-u.spec.ts measures it.
+ */
+export function recipeTagHeight(bakersRows: number): number {
+  return TAG_HEIGHT_WITHOUT_BAKERS_ROWS + 37 * bakersRows + 16;
+}
+
+const TAG_HEIGHT_WITHOUT_BAKERS_ROWS = 167;
 
 export function recipeTagSpot(code: string): ObjectTagSpot {
   return RECIPE_TAG_SPOTS[code] ?? UNDER_THE_TITLE;

@@ -27,12 +27,14 @@ const { entry, uid, hanging = true, class: extraClass } = Astro.props;
 const recipe = entry.data;
 const defaultVariant = getDefaultVariant(recipe);
 const breadKind = BREAD_KINDS[recipe.code];
+/** A name that breaks in the page title is too long for the tag's name size. */
+const longName = titleWithBreaks(recipe.title) !== recipe.title;
 ---
 
-<ObjectTag hanging={hanging} class={extraClass}>
+<ObjectTag hanging={hanging} class:list={[extraClass, longName && 'object-tag--long-name']}>
   <TitleBlock
     fields={[
-      { label: 'objekt', value: titleWithBreaks(recipe.title), object: true, hideOnMobile: true },
+      { label: 'objekt', value: recipe.title, object: true, hideOnMobile: true },
       { label: 'blatt', value: recipe.code },
       {
         label: 'plan',
