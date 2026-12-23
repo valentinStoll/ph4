@@ -543,6 +543,10 @@ const breads = await Promise.all(
       display: flex;
       align-items: center;
       min-height: 44px;
+      /* The eye's 44px reach 32px into the row (right: -12px): a long name
+       * breaks before it instead of running into it (Valentin, 2026-12-23,
+       * iPad mini: "Dunkel mit Weizen + Dinkel" lief in das Auge). */
+      padding-right: 32px;
     }
 
     .bread__variant > .bread__eye:not([hidden]) {

@@ -302,6 +302,8 @@ html:root .lessons-link__mark {
  */
 html:root .parts-list:not(.parts-list--feed) {
   isolation: isolate;
+  /* The narrow-sheet rule below measures the list itself. */
+  container-type: inline-size;
 }
 
 html:root
@@ -337,6 +339,24 @@ html:root
     1px 1px 0 #fff;
   pointer-events: none;
   user-select: none;
+}
+
+/*
+ * In a narrow sheet (768px, 1024 to about 1080px: the list is under 340px
+ * wide) the room kept for the emboss would widen the name column past the
+ * sheet, and the table ran out of it ("T65/T55/550 S-Fit" cut at the edge,
+ * Saatenbrot). There the name keeps only its normal padding and is printed
+ * over the emboss, as a long name already is (overlap check, 2026-12-23).
+ */
+@container (width < 340px) {
+  html:root
+    .parts-list:not(.parts-list--feed)
+    .parts-list__table
+    tbody
+    tr:last-child
+    .parts-list__name {
+    padding-right: 12px;
+  }
 }
 
 @media (forced-colors: active), print {

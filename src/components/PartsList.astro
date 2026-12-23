@@ -14,7 +14,7 @@
  * "andere menge" control stays hidden.
  */
 import type { RecipeVariant } from '../lib/recipes';
-import { glueHyphens, glueUnits } from '../lib/typography';
+import { breakFlourCompounds, glueHyphens, glueUnits } from '../lib/typography';
 import { withBase } from '../lib/url';
 import { FLOUR_TRACE_BOX, flourTrace } from '../lib/flourTrace';
 import {
@@ -240,8 +240,9 @@ const widths = amountWidths(variants);
                 </td>
                 <td class="parts-list__name">
                   {/* "S-Fit" stays one word, as in the PDF (P-14, design round M-15);
-                      a number keeps its sign ("mind. 12 %" / "Eiweiß", never "12" / "%"). */}
-                  {glueUnits(glueHyphens(ingredient.name))}
+                      a number keeps its sign ("mind. 12 %" / "Eiweiß", never "12" / "%");
+                      a long flour name may break before "vollkorn". */}
+                  {glueUnits(glueHyphens(breakFlourCompounds(ingredient.name)))}
                   {isStarter(ingredient.name) && (
                     <>
                       {' '}

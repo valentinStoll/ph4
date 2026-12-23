@@ -204,15 +204,19 @@ const PH_MARK = 4;
     text-transform: lowercase;
   }
 
+  /* One line where it fits; a title too long for its field (the 404 page's
+   * "Seite nicht gefunden" at 768 to 790px) breaks between its words as on
+   * the phone, instead of being cut with an ellipsis (Valentin, 2026-12-23:
+   * no text may be cut off). */
   .site-footer__field dd {
     overflow: hidden;
     font-family: var(--font-display);
     font-weight: 900;
     font-size: var(--fs-display-m);
     line-height: 1;
-    text-overflow: ellipsis;
     text-transform: uppercase;
-    white-space: nowrap;
+    overflow-wrap: break-word;
+    hyphens: manual;
   }
 
   .site-footer__body {

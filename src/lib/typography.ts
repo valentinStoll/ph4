@@ -37,3 +37,18 @@ export function glueUnits(text: string): string {
 export function glueHyphens(text: string): string {
   return text.replace(/(\p{L})-(\p{L})/gu, `$1-${WORD_JOINER}$2`);
 }
+
+/** Soft hyphen: a break the browser takes only where the word does not fit. */
+const SOFT_HYPHEN = '\u00AD';
+
+/**
+ * Lets a long flour name break between its parts where it does not fit its
+ * column ("Weizen-" / "vollkornmehl" in a narrow Stückliste, 1024 to 1100px;
+ * before, the word ran past the sheet's edge). The same joint as the flour
+ * bags' labels (FlourBag.astro) and the recipe titles (titleBreaks.ts): never
+ * where automatic hyphenation would. Typographic only, the wording is
+ * untouched; where the name fits, nothing changes.
+ */
+export function breakFlourCompounds(text: string): string {
+  return text.replace(/(?<=\p{Ll})vollkorn/gu, `${SOFT_HYPHEN}vollkorn`);
+}

@@ -492,7 +492,12 @@ test.describe('hydration and flour shares', () => {
       const grams = await partsRows(page).evaluateAll((rows) =>
         Object.fromEntries(
           rows.map((row) => [
-            row.querySelector('.parts-list__name')!.textContent!.trim().split(/\s+/)[0],
+            // The soft hyphen before "vollkorn" (breakFlourCompounds) is typography only.
+            row
+              .querySelector('.parts-list__name')!
+              .textContent!.replace(/\u00AD/g, '')
+              .trim()
+              .split(/\s+/)[0],
             parseFloat(row.querySelector('.parts-list__amount')!.textContent!.replace(',', '.')),
           ]),
         ),
