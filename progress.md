@@ -2740,3 +2740,22 @@ Assumptions
 
 ### Points 1–6 confirmed (Valentin, 2026-12-23)
 - "Nein, die Fütterungsbilder bleiben so. Die Abweichungen bei den Punkten 1 bis 6 passen alle." Accepted as built in e166ec09: loaf note hidden on every touch-only device (also iPad Pro), wordmark centring by formula across 768–1023 px, recipe photo cap driven by window height, feeding drawings scaled to 93 % at 360–383 px (labels in 07-starter-fuettern.astro not moved).
+
+### Morning report rest built (Opus, MB, 2026-12-23)
+- Valentin's decisions on the remaining night points (docs/morgenbericht-2026-12-23.md; reports rm, sp, og, pf, br, readme draft).
+- Saatenbrot: "1 Handvoll" Leinsamen at every amount, only at 2× "1 Handvoll pro Laib" (page and PDF). Ingredient field `scaledAmounts` (content.config.ts, `formatFixedAmount`/`glueFixedAmount` in scaling.ts); the cell breaks after "Handvoll", so the column keeps its width.
+- Toast sheets: "Dinkelvollkorn-Toast" and "Weizenvollkorn-Toast" with hyphen (sheetModel.ts builds both from one rule). Nowhere else on the site.
+- FAQ: "ein- bis zweimal die Woche"; Focaccia: "daraufgeben" (both plans).
+- Not changed (Valentin): "Weizen- + Dinkelvollkorn", "aufgestärkt", "Statt irgendeinem Industriebrot", bread and variant names.
+- Home share preview: og:title and twitter:title "pH4 Sauerteig-Rezepte" (`HOME_SHARE_TITLE`, site.ts); the browser tab keeps "pH4" (OG V1 is about the preview).
+- Starter preview image: type plate without a date (TypePlate `undated`), the field "gefüttert" stays empty.
+- Mill video: source only once a quarter of it is in view (OriginVideo.astro; was a 200px margin, which loaded it on the first screen at 1024–1512px).
+- Home title on phones (MOBILE_QUERY): stands at once, no sweep (Reveal `stillOnPhone`, inline script before the first paint); larger screens keep the sweep.
+- iPhone: viewport-fit=cover; `--page-margin` on phones is max(18px, safe-area insets), the FAQ sheet ends above the home bar and keeps clear of the notch lying down; parts bar, parts sheet and bake mode already padded. Checked with CDP safe-area insets (iPhone 15 upright 0/0/0/34, lying 0/59/59/21): .shots/mb-rest/safe-area-nachher/.
+- README.md: the draft from docs/readme-entwurf.md without the placeholders for Valentin's sentences and the screenshots.
+- Tests: tests/mb-entscheidungen.spec.ts; round5 (Handvoll at 2× and in the PDF), anpassung-a4 (toast titles).
+
+Assumptions
+- 1,5× keeps "1 Handvoll" (Valentin named only 2×).
+- The tab title stays "pH4"; only the preview title changed.
+- Sides lying down: the whole page margin follows the notch inset; the FAQ leaf gets concrete beside it instead of running under the notch.
